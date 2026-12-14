@@ -6,11 +6,11 @@ import time
 from decimal import Decimal
 from typing import Optional, List
 
-from app.hardware.interfaces import (
+from hardware.interfaces import (
     ReceiptPrinter, KitchenPrinter, CashDrawer,
     ReceiptData, KitchenTicketData
 )
-from app.config import settings
+from config import settings
 
 
 class EscposReceiptPrinter(ReceiptPrinter):

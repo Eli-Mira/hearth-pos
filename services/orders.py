@@ -6,8 +6,8 @@ from typing import Iterable, Optional
 
 from sqlalchemy.orm import Session, selectinload
 
-from app.db.engine import session_scope
-from app.db.models import (
+from db.engine import session_scope
+from db.models import (
     DiningTable,
     MenuItem,
     Modifier,
@@ -22,9 +22,9 @@ from app.db.models import (
     StaffUser,
     TableStatus,
 )
-from app.config import settings
-from app.services.money import quantize
-from app.services.auth import auth_service, AuthError
+from config import settings
+from services.money import quantize
+from services.auth import auth_service, AuthError
 
 
 class OrderError(Exception):

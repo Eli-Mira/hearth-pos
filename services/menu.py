@@ -4,11 +4,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Optional, List
 
-from app.db.engine import session_scope
-from app.db.repositories import CategoryRepository, MenuItemRepository, ModifierRepository
-from app.db.models import Category, MenuItem, Modifier
-from app.services.auth import auth_service, AuthError
-from app.services.money import quantize
+from db.engine import session_scope
+from db.repositories import CategoryRepository, MenuItemRepository, ModifierRepository
+from db.models import Category, MenuItem, Modifier
+from services.auth import auth_service, AuthError
+from services.money import quantize
 
 
 class MenuError(Exception):

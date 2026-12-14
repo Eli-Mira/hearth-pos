@@ -20,6 +20,7 @@ class Settings:
     
     # Security
     pin_hash_algorithm: str = os.getenv("HEARTH_PIN_ALGO", "argon2id")
+    lockout_seconds: int = int(os.getenv("HEARTH_LOCKOUT_SECONDS", "900"))
     void_approval_threshold: Decimal = Decimal(os.getenv("HEARTH_VOID_THRESHOLD", "25.00"))
     discount_approval_threshold: Decimal = Decimal(os.getenv("HEARTH_DISCOUNT_THRESHOLD", "10.00"))
     
@@ -31,7 +32,7 @@ class Settings:
     
     # UI
     theme: str = "dark"  # "dark" or "light"
-    touch_mode: bool = os.getenv("HEARTH_TOUCH_MODE", "true").lower() == "true"
+    touch_mode: bool = os.getenv("HEARTH_TOUCH_MODE", "true").strip().lower() in ("true", "1", "yes")
     
     # Shift
     default_float_amount: Decimal = Decimal(os.getenv("HEARTH_DEFAULT_FLOAT", "100.00"))

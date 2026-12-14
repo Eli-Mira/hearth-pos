@@ -11,10 +11,10 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QFont, QPalette, QColor
 
-from app.db.models import MenuItem, DiningTable, TableStatus, OrderItem
-from app.ui.widgets.navigation import AppTopBar
-from app.ui.widgets.component_library import BaseTile, StatefulButton, ProgressBar, Card, Badge, QuickAction, DataTable
-from app.ui.widgets.table_management import TableManagementDialog
+from db.models import MenuItem, DiningTable, TableStatus, OrderItem
+from ui.widgets.navigation import AppTopBar
+from ui.widgets.component_library import BaseTile, StatefulButton, ProgressBar, Card, Badge, QuickAction, DataTable
+from ui.widgets.table_management import TableManagementDialog
 
 
 class PinPadButton(QPushButton):

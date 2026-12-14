@@ -5,13 +5,13 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Optional
 
-from app.db.engine import session_scope
-from app.db.repositories import ShiftRepository, PaymentRepository, OrderRepository, AuditRepository
-from app.db.models import Shift, Payment, PaymentType, Order, OrderStatus, StaffUser
-from app.services.auth import auth_service, AuthError
-from app.services.money import quantize, add, ZERO
-from app.services.audit import audit_service
-from app.config import settings
+from db.engine import session_scope
+from db.repositories import ShiftRepository, PaymentRepository, OrderRepository, AuditRepository
+from db.models import Shift, Payment, PaymentType, Order, OrderStatus, StaffUser
+from services.auth import auth_service, AuthError
+from services.money import quantize, add, ZERO
+from services.audit import audit_service
+from config import settings
 
 
 class ShiftError(Exception):

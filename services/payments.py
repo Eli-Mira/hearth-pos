@@ -4,13 +4,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Optional, List
 
-from app.db.engine import session_scope
-from app.db.repositories import OrderRepository, PaymentRepository, TableRepository
-from app.db.models import Order, OrderStatus, Payment, PaymentType, DiningTable, TableStatus
-from app.services.orders import order_service
-from app.services.auth import auth_service, AuthError
-from app.services.money import quantize, calculate_change, add, ZERO
-from app.services.audit import audit_service
+from db.engine import session_scope
+from db.repositories import OrderRepository, PaymentRepository, TableRepository
+from db.models import Order, OrderStatus, Payment, PaymentType, DiningTable, TableStatus
+from services.orders import order_service
+from services.auth import auth_service, AuthError
+from services.money import quantize, calculate_change, add, ZERO
+from services.audit import audit_service
 
 
 class PaymentError(Exception):
@@ -98,7 +98,7 @@ class PaymentService:
     def get_checkout_summary(self, order_id: int) -> dict:
         """Get payment summary for checkout screen."""
         # Reuse the canonical order summary from OrderService to avoid duplication.
-        from app.services.orders import order_service
+        from services.orders import order_service
         with session_scope() as session:
             summary = order_service.get_order_summary(order_id, session=session)
             if not summary:

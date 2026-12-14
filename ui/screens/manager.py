@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QLabel, QPushButton, QFrame
 )
-from app.ui.widgets.component_library import get_palette
+from ui.widgets.component_library import get_palette
 
 class ManagerDashboard(QWidget):
     """Manager dashboard screen."""

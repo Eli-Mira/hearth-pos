@@ -12,9 +12,9 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from app.db.engine import session_scope
-from app.db.models import DiningTable, TableStatus
-from app.db.repositories import TableRepository
+from db.engine import session_scope
+from db.models import DiningTable, TableStatus
+from db.repositories import TableRepository
 
 
 class FloorPlanScreen(QWidget):

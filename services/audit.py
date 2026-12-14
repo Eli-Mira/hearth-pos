@@ -6,9 +6,9 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any, Dict, Optional
 
-from app.db.engine import session_scope
-from app.db.repositories import AuditRepository
-from app.db.models import AuditLog
+from db.engine import session_scope
+from db.repositories import AuditRepository
+from db.models import AuditLog
 
 
 class AuditService:

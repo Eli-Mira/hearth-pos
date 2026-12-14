@@ -6,11 +6,11 @@ import threading
 from decimal import Decimal
 from typing import Callable, List, Optional
 
-from app.hardware.interfaces import (
+from hardware.interfaces import (
     ReceiptPrinter, KitchenPrinter, CashDrawer, BarcodeScanner, PaymentTerminal,
     ReceiptData, KitchenTicketData
 )
-from app.config import settings
+from config import settings
 
 
 class FakeReceiptPrinter(ReceiptPrinter):

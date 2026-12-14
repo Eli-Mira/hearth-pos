@@ -8,13 +8,13 @@ from typing import Optional, List, Sequence
 from sqlalchemy import select, func, and_
 from sqlalchemy.orm import Session, selectinload
 
-from app.db.models import (
+from db.models import (
     StaffUser, UserRole, Category, MenuItem, Modifier, DiningTable, TableStatus,
     Order, OrderType, OrderStatus, OrderItem, Payment, PaymentType,
     Shift, AuditLog, ZReport, SplitSession, SplitSessionStatus, SplitShare, SplitShareStatus,
     Ingredient,
 )
-from app.config import settings
+from config import settings
 
 
 class UserRepository:

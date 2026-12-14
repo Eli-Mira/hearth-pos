@@ -4,9 +4,9 @@ from __future__ import annotations
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
-from app.hardware.escpos import EscposReceiptPrinter
-from app.hardware.fake import fake_receipt_printer
-from app.hardware.interfaces import ReceiptData, ReceiptItem, ReceiptPayment
+from hardware.escpos import EscposReceiptPrinter
+from hardware.fake import fake_receipt_printer
+from hardware.interfaces import ReceiptData, ReceiptItem, ReceiptPayment
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
@@ -21,9 +21,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from app.db.models import Order, PaymentType
-from app.services.auth import AuthError
-from app.services.payments import PaymentError, payment_service
+from db.models import Order, PaymentType
+from services.auth import AuthError
+from services.payments import PaymentError, payment_service
 
 
 class CheckoutScreen(QWidget):

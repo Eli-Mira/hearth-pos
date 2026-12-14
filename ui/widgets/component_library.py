@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 # =============================================================================
 # Theme Integration - Dynamic Palette Access
 # =============================================================================
-from app.ui.theme import ThemeManager
+from ui.theme import ThemeManager
 
 def get_palette():
     """Get the current theme palette from the singleton ThemeManager."""

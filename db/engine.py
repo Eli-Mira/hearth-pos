@@ -9,7 +9,7 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.config import settings
+from config import settings
 
 
 _engine: Engine | None = None
@@ -24,7 +24,6 @@ def get_engine() -> Engine:
         _engine = create_engine(
             settings.database_url,
             echo=False,
-            future=True,
             connect_args={"check_same_thread": False},
         )
         # Enable WAL mode and foreign keys for SQLite
@@ -111,25 +110,25 @@ def test_session_scope() -> Generator[Session, None, None]:
 
 def init_db() -> None:
     """Initialize database - create tables if they don't exist."""
-    from app.db.models import Base
+    from db.models import Base
     Base.metadata.create_all(get_engine())
 
 
 def init_test_db() -> None:
     """Initialize test database - create tables in memory."""
-    from app.db.models import Base
+    from db.models import Base
     Base.metadata.create_all(get_test_engine())
 
 
 def reset_db() -> None:
     """Drop and recreate all tables (for testing)."""
-    from app.db.models import Base
+    from db.models import Base
     Base.metadata.drop_all(get_engine())
     Base.metadata.create_all(get_engine())
 
 
 def reset_test_db() -> None:
     """Drop and recreate test database tables."""
-    from app.db.models import Base
+    from db.models import Base
     Base.metadata.drop_all(get_test_engine())
     Base.metadata.create_all(get_test_engine())
