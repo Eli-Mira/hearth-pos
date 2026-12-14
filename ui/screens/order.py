@@ -13,16 +13,16 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QFont
 
-from app.ui.widgets import (
+from ui.widgets import (
     MenuTile, OrderItemWidget, AmountDisplay, NumPadWidget,
     StatusIndicator
 )
-from app.ui.widgets.component_library import get_palette
-from app.services.menu import menu_service
-from app.services.orders import order_service, OrderError
-from app.services.auth import auth_service
-from app.db.models import MenuItem, Order, OrderType, OrderStatus, OrderItem, Modifier, StaffUser
-from app.db.models import OrderStatus
+from ui.widgets.component_library import get_palette
+from services.menu import menu_service
+from services.orders import order_service, OrderError
+from services.auth import auth_service
+from db.models import MenuItem, Order, OrderType, OrderStatus, OrderItem, Modifier, StaffUser
+from db.models import OrderStatus
 
 class OrderScreen(QWidget):
     """Main order entry screen with menu grid and ticket panel."""

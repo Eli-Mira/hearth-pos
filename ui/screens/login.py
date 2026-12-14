@@ -6,9 +6,9 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QLabel, QPushButton, QFrame
 )
-from app.ui.widgets.component_library import get_palette
-from app.ui.widgets.navigation import AppTopBar
-from app.ui.widgets import PinPadWidget
+from ui.widgets.component_library import get_palette
+from ui.widgets.navigation import AppTopBar
+from ui.widgets import PinPadWidget
 
 
 class LoginScreen(QWidget):

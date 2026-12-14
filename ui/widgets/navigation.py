@@ -8,8 +8,8 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QFont
 
-from app.db.models import StaffUser
-from app.ui.theme import apply_theme
+from db.models import StaffUser
+from ui.theme import apply_theme
 
 
 class AppTopBar(QFrame):

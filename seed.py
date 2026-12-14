@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from app.db.engine import init_db, session_scope
-from app.db.models import Category, DiningTable, MenuItem, Modifier, StaffUser, UserRole
-from app.services.auth import auth_service
+from db.engine import init_db, session_scope
+from db.models import Category, DiningTable, MenuItem, Modifier, StaffUser, UserRole
+from services.auth import auth_service
 
 
 _USERS = (

@@ -1,16 +1,16 @@
 """Hardware abstraction package exports."""
-from app.hardware.interfaces import (
+from hardware.interfaces import (
     ReceiptPrinter, KitchenPrinter, CashDrawer, BarcodeScanner, PaymentTerminal,
     ReceiptData, ReceiptItem, ReceiptPayment,
     KitchenTicketData, KitchenTicketItem,
 )
-from app.hardware.fake import (
+from hardware.fake import (
     FakeReceiptPrinter, FakeKitchenPrinter, FakeCashDrawer,
     FakeBarcodeScanner, FakePaymentTerminal,
     fake_receipt_printer, fake_kitchen_printer, fake_cash_drawer,
     fake_barcode_scanner, fake_payment_terminal,
 )
-from app.hardware.escpos import (
+from hardware.escpos import (
     EscposReceiptPrinter, EscposKitchenPrinter, EscposCashDrawer,
 )
 

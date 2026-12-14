@@ -8,22 +8,19 @@ from decimal import Decimal
 
 import argon2
 
-from app.db.engine import session_scope
-from app.db.repositories import UserRepository
-from app.db.models import StaffUser, UserRole
-from app.config import settings
-from app.services.money import ZERO
+from db.engine import session_scope
+from db.repositories import UserRepository
+from db.models import StaffUser, UserRole
+from config import settings
+from services.money import ZERO
 
 
 class AuthError(Exception):
     """Authentication/authorization error."""
     pass
 
-# In-memory lockout tracker: {pin_hash_or_identifier: (failed_count, first_fail_time)}
-# In production this should be in Redis/DB with TTL — for single-POS local use this is fine.
-_login_lockouts: dict[str, tuple[int, float]] = {}
 MAX_FAILED_ATTEMPTS = 5
-LOCKOUT_SECONDS = 15 * 60  # 15 minutes
+LOCKOUT_SECONDS = settings.lockout_seconds
 
 
 class AuthService:
@@ -55,12 +52,16 @@ class AuthService:
             repo = UserRepository(session)
             users = repo.get_all_active()
             
+            now_utc = datetime.now(timezone.utc)
             for user in users:
-                # Check if this user is locked out
-                if user.locked_until and user.locked_until > datetime.now(timezone.utc):
-                    remaining = int((user.locked_until - datetime.now(timezone.utc)).total_seconds())
+                # SQLite stores naive datetimes; normalize before comparing
+                locked_until = user.locked_until
+                if locked_until is not None and locked_until.tzinfo is None:
+                    locked_until = locked_until.replace(tzinfo=timezone.utc)
+                if locked_until and locked_until > now_utc:
+                    remaining = int((locked_until - now_utc).total_seconds())
                     raise AuthError(
-                        f"Account locked. Try again in {remaining // 60} minutes."
+                        f"Account locked. Try again in {max(1, remaining // 60)} minutes."
                     )
                 
                 if self.verify_pin(pin, user.pin_hash):
@@ -136,7 +137,7 @@ class AuthService:
             new_hash = self.hash_pin(new_pin)
             repo.update_pin(user_id, new_hash)
             # Audit log
-            from app.services.audit import audit_service
+            from services.audit import audit_service
             audit_service.log(
                 actor_id=authorized_by,
                 action="pin_reset",

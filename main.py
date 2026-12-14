@@ -8,12 +8,12 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QFont
 from PySide6.QtCore import Qt
 
-# Add the project root to path for imports
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Ensure the repository root is on sys.path when launched directly
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from app.db.engine import init_db
-from app.ui.app_window import AppWindow
-from app.seed import create_seed_data
+from db.engine import init_db
+from ui.app_window import AppWindow
+from seed import create_seed_data
 
 
 def main():

@@ -7,16 +7,16 @@ from functools import partial
 from PySide6.QtCore import Qt, QPropertyAnimation, QEasingCurve, QTimer
 from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QMessageBox, QStackedWidget, QGraphicsOpacityEffect, QApplication
 
-from app.ui.theme import ThemeManager
-from app.ui.screens.login import LoginScreen
-from app.ui.screens.floorplan import FloorPlanScreen
-from app.ui.screens.order import OrderScreen
-from app.ui.screens.checkout import CheckoutScreen
-from app.ui.screens.kitchen import KitchenScreen
-from app.ui.screens.manager import ManagerDashboard
-from app.ui.widgets.navigation import AppTopBar
-from app.db.models import StaffUser, DiningTable, Order, OrderType
-from app.services.auth import auth_service
+from ui.theme import ThemeManager
+from ui.screens.login import LoginScreen
+from ui.screens.floorplan import FloorPlanScreen
+from ui.screens.order import OrderScreen
+from ui.screens.checkout import CheckoutScreen
+from ui.screens.kitchen import KitchenScreen
+from ui.screens.manager import ManagerDashboard
+from ui.widgets.navigation import AppTopBar
+from db.models import StaffUser, DiningTable, Order, OrderType
+from services.auth import auth_service
 
 
 class AppWindow(QMainWindow):

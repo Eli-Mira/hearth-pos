@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QFont
 
-from app.hardware.interfaces import ReceiptData, ReceiptItem, ReceiptPayment
+from hardware.interfaces import ReceiptData, ReceiptItem, ReceiptPayment
 
 
 class ReceiptPreview(QFrame):

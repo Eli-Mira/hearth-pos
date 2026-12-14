@@ -13,8 +13,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from app.db.models import Order, OrderStatus
-from app.services.orders import OrderError, order_service
+from db.models import Order, OrderStatus
+from services.orders import OrderError, order_service
 
 
 class KitchenScreen(QWidget):

@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-hearth-pos = "app.main:main"
+hearth-pos = "main:main"
 
 [project.optional-dependencies]
 dev = [
@@ -36,8 +36,6 @@ testpaths = ["tests"]
 python_files = "test_*.py"
 python_functions = "test_*"
 pythonpath = ["."]
-norecursedirs = ["gesture_control", "vosk-model*"]
-addopts = "--ignore=tests/test_engine.py --ignore=tests/test_gesture_state.py --ignore=tests/test_mouse_control.py"
 
 [tool.ruff]
 line-length = 100
@@ -54,4 +52,4 @@ ignore_missing_imports = true
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["app*"]
+include = ["db*", "services*", "ui*", "hardware*"]

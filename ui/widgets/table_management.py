@@ -12,9 +12,9 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QFont
 
-from app.db.models import DiningTable, TableStatus, Order, OrderStatus
-from app.services.orders import order_service
-from app.services.shifts import shift_service
+from db.models import DiningTable, TableStatus, Order, OrderStatus
+from services.orders import order_service
+from services.shifts import shift_service
 
 
 class CombineSelectionDialog(QDialog):
@@ -167,8 +167,8 @@ class TableManagementDialog(QDialog):
             widget.deleteLater()
         self._table_widgets.clear()
 
-        from app.db.engine import session_scope
-        from app.db.repositories import TableRepository
+        from db.engine import session_scope
+        from db.repositories import TableRepository
 
         with session_scope() as session:
             tables = TableRepository(session).get_all_active()
@@ -259,8 +259,8 @@ class TableManagementDialog(QDialog):
 
     def _get_table_order_info(self, table_id: int) -> str:
         """Get order information for a table."""
-        from app.db.engine import session_scope
-        from app.db.repositories import OrderRepository
+        from db.engine import session_scope
+        from db.repositories import OrderRepository
 
         with session_scope() as session:
             order = OrderRepository(session).get_active_for_table(table_id)
@@ -306,8 +306,8 @@ class TableManagementDialog(QDialog):
             editable=False
         )
         if ok and status != table.status.value:
-            from app.db.engine import session_scope
-            from app.db.repositories import TableRepository
+            from db.engine import session_scope
+            from db.repositories import TableRepository
 
             with session_scope() as session:
                 TableRepository(session).update_status(table.id, TableStatus[status])
@@ -322,8 +322,8 @@ class TableManagementDialog(QDialog):
             QMessageBox.Yes | QMessageBox.No
         )
         if reply == QMessageBox.Yes:
-            from app.db.engine import session_scope
-            from app.db.repositories import OrderRepository, OrderItemRepository
+            from db.engine import session_scope
+            from db.repositories import OrderRepository, OrderItemRepository
 
             with session_scope() as session:
                 order = OrderRepository(session).get_active_for_table(table.id)
@@ -341,8 +341,8 @@ class TableManagementDialog(QDialog):
 
     def _combine_tables(self):
         """Combine two tables."""
-        from app.db.engine import session_scope
-        from app.db.repositories import TableRepository
+        from db.engine import session_scope
+        from db.repositories import TableRepository
 
         with session_scope() as session:
             tables = TableRepository(session).get_all_active()
@@ -372,8 +372,8 @@ class TableManagementDialog(QDialog):
 
     def _split_table(self):
         """Split a table."""
-        from app.db.engine import session_scope
-        from app.db.repositories import TableRepository
+        from db.engine import session_scope
+        from db.repositories import TableRepository
 
         with session_scope() as session:
             tables = [t for t in TableRepository(session).get_all_active() if t.capacity > 4]
